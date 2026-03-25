@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Herban Mystic Prosperity Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Brand fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════════════════
+       DESIGN TOKENS — All theming flows through CSS vars.
+       body.theme-dark  → dark altar (default)
+       body.theme-light → daylight altar
+       ═══════════════════════════════════════════════════════ */
+
+    :root {
+      /* Primitive brand palette (constant across themes) */
+      --brand-gold:       #d3b26f;
+      --brand-sage:       #97b39a;
+      --brand-rose:       #c88cae;
+      --brand-plum-deep:  #1a0f2a;
+
+      /* Radii */
+      --radius-xl:   28px;
+      --radius-lg:   20px;
+      --radius-md:   12px;
+      --radius-sm:   8px;
+      --radius-pill: 999px;
+
+      /* Typography */
+      --font-heading: "Playfair Display", Georgia, serif;
+      --font-body:    "Inter", system-ui, -apple-system, sans-serif;
+      --tracking-label: 0.16em;
+    }
+
+    /* ── DARK THEME (default) ── */
+    body.theme-dark {
+      --bg:              #050308;
+      --bg-gradient:     radial-gradient(circle at top, #1a1030 0%, #050308 55%);
+      --surface:         rgba(10, 7, 20, 0.92);
+      --surface-raised:  rgba(26, 15, 42, 0.6);
+      --surface-card:    radial-gradient(circle at top, #1d1231 0%, #07030f 52%);
+      --surface-card-alt:radial-gradient(circle at top, #181124 0%, #050308 50%);
+      --surface-input:   rgba(5, 5, 9, 0.95);
+      --text:            #f6f3ff;
+      --text-body:       #e6defb;
+      --text-muted:      #9b93b8;
+      --text-faint:      rgba(155, 147, 184, 0.8);
+      --border-card:     rgba(211, 178, 111, 0.18);
+      --border-input:    rgba(211, 178, 111, 0.26);
+      --border-subtle:   rgba(211, 178, 111, 0.12);
+      --shell-bg:        radial-gradient(circle at top, #1f1434 0%, #050308 55%);
+      --shell-border:    rgba(211, 178, 111, 0.22);
+      --shell-shadow:    0 0 0 1px rgba(255,255,255,0.02), 0 24px 60px rgba(0,0,0,0.85);
+      --inner-bg:        linear-gradient(140deg, rgba(255,255,255,0.04), rgba(0,0,0,0.88));
+      --pill-bg:         radial-gradient(circle at top left, #281838 0%, #040208 60%);
+      --pill-border:     rgba(151, 179, 154, 0.4);
+      --badge-bg:        rgba(0, 0, 0, 0.45);
+      --badge-border:    rgba(211, 178, 111, 0.35);
+      --btn-bg:          rgba(5, 5, 9, 0.85);
+      --btn-border:      rgba(211, 178, 111, 0.32);
+      --btn-text:        var(--text);
+      --btn-primary-bg:  linear-gradient(130deg, #d3b26f, #b481e2);
+      --btn-primary-border: rgba(255, 255, 255, 0.28);
+      --btn-primary-text:#050509;
+      --card-glow:       radial-gradient(circle at 0 0, var(--brand-gold) 0%, transparent 55%);
+      --card-glow-opacity: 0.32;
+      --astro-card-bg:   radial-gradient(circle at top right, #201431 0%, #07040b 50%);
+      --astro-body:      #e9e1ff;
+      --astro-chip-bg:   rgba(7, 6, 14, 0.9);
+      --offer-card-bg:   radial-gradient(circle at bottom left, #24152e 0%, #07030b 50%);
+      --offer-body:      #f3ebff;
+      --offer-pill-bg:   rgba(9, 6, 15, 0.9);
+      --journal-entry-bg:rgba(10, 7, 20, 0.9);
+      --journal-entry-border: rgba(211, 178, 111, 0.15);
+      --session-pill-bg: rgba(8, 10, 20, 0.9);
+      --error:           #ff6b81;
+      --success:         #97b39a;
+    }
+
+    /* ── LIGHT THEME ── */
+    body.theme-light {
+      --bg:              #e3dfef;
+      --bg-gradient:     radial-gradient(circle at top, #f6f3ff 0%, #e3dfef 55%);
+      --surface:         rgba(255, 255, 255, 0.92);
+      --surface-raised:  rgba(234, 228, 248, 0.96);
+      --surface-card:    radial-gradient(circle at top, #ffffff 0%, #f0eaf9 60%);
+      --surface-card-alt:radial-gradient(circle at top, #faf8ff 0%, #eee8f6 55%);
+      --surface-input:   rgba(247, 245, 255, 0.95);
+      --text:            #261f3a;
+      --text-body:       #302546;
+      --text-muted:      #6d6287;
+      --text-faint:      rgba(109, 98, 135, 0.65);
+      --border-card:     rgba(151, 179, 154, 0.5);
+      --border-input:    rgba(151, 179, 154, 0.7);
+      --border-subtle:   rgba(151, 179, 154, 0.3);
+      --shell-bg:        radial-gradient(circle at top, #fdfbff 0%, #e8e3f4 65%);
+      --shell-border:    rgba(151, 179, 154, 0.4);
+      --shell-shadow:    0 20px 60px rgba(40, 21, 70, 0.18);
+      --inner-bg:        linear-gradient(145deg, rgba(255,255,255,0.92), rgba(234,228,248,0.96));
+      --pill-bg:         radial-gradient(circle at top left, #f4efff 0%, #e6e1f4 65%);
+      --pill-border:     rgba(151, 179, 154, 0.6);
+      --badge-bg:        rgba(244, 241, 253, 0.85);
+      --badge-border:    rgba(151, 179, 154, 0.5);
+      --btn-bg:          rgba(244, 241, 253, 0.9);
+      --btn-border:      rgba(151, 179, 154, 0.7);
+      --btn-text:        #2c2340;
+      --btn-primary-bg:  linear-gradient(130deg, #d3b26f, #9f7ed8);
+      --btn-primary-border: rgba(255, 255, 255, 0.4);
+      --btn-primary-text:#22182f;
+      --card-glow:       radial-gradient(circle at 0 0, rgba(211,178,111,0.55) 0%, transparent 55%);
+      --card-glow-opacity: 0.12;
+      --astro-card-bg:   radial-gradient(circle at top right, #f5f0ff 0%, #ebe5f5 50%);
+      --astro-body:      #302546;
+      --astro-chip-bg:   rgba(244, 241, 253, 0.9);
+      --offer-card-bg:   radial-gradient(circle at bottom left, #f5f0ff 0%, #ebe5f5 50%);
+      --offer-body:      #302546;
+      --offer-pill-bg:   rgba(244, 241, 253, 0.9);
+      --journal-entry-bg:rgba(244, 239, 255, 0.95);
+      --journal-entry-border: rgba(151, 179, 154, 0.4);
+      --session-pill-bg: rgba(244, 241, 253, 0.85);
+      --error:           #c0395a;
+      --success:         #5a8a5e;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       RESET + BASE
+       ═══════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg-gradient);
+      color: var(--text);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       SHELL + INNER LAYOUT
+       ═══════════════════════════════════════════════════════ */
+    .shell {
+      width: 100%;
+      max-width: 1120px;
+      background: var(--shell-bg);
+      border-radius: var(--radius-xl);
+      padding: 1px;
+      border: 1px solid var(--shell-border);
+      box-shadow: var(--shell-shadow);
+      overflow: hidden;
+    }
+
+    .inner {
+      border-radius: calc(var(--radius-xl) - 1px);
+      background: var(--inner-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: grid;
+      grid-template-columns: minmax(0, 2.6fr) minmax(260px, 1.6fr);
+      gap: 24px;
+      padding: 24px;
+    }
+
+    @media (max-width: 880px) {
+      .inner { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       BRAND HEADER
+       ═══════════════════════════════════════════════════════ */
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+
+    .sigil {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(211,178,111,0.18), transparent 65%),
+                  conic-gradient(from 140deg, var(--brand-gold), var(--brand-rose), var(--brand-sage), var(--brand-gold));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 40px rgba(211,178,111,0.4), 0 0 70px rgba(151,179,154,0.5);
+      position: relative; overflow: hidden;
+    }
+    .sigil::after {
+      content: "HM"; font-family: var(--font-heading); font-size: 14px;
+      color: #050308; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      mix-blend-mode: soft-light;
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-heading); font-size: 20px;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .brand-text span {
+      font-size: 11px; color: var(--text-muted);
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       WELCOME / HERO
+       ═══════════════════════════════════════════════════════ */
+    .welcome { margin-bottom: 24px; }
+    .welcome h2 {
+      font-family: var(--font-heading); font-size: 26px;
+      margin-bottom: 6px; letter-spacing: 0.02em;
+    }
+    .welcome p { font-size: 13px; color: var(--text-muted); }
+    .welcome p strong { color: var(--brand-sage); font-weight: 500; }
+
+    /* ═══════════════════════════════════════════════════════
+       PILLS
+       ═══════════════════════════════════════════════════════ */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: var(--radius-pill);
+      background: var(--pill-bg); border: 1px solid var(--pill-border);
+      font-size: 10px; text-transform: uppercase;
+      letter-spacing: var(--tracking-label); color: var(--text-muted);
+    }
+    .pill-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--brand-sage);
+      box-shadow: 0 0 8px rgba(151,179,154,0.9);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       GRID
+       ═══════════════════════════════════════════════════════ */
+    .grid {
+      display: grid; gap: 16px;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+      align-items: stretch;
+    }
+    @media (max-width: 880px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+    /* ═══════════════════════════════════════════════════════
+       CARDS (shared)
+       ═══════════════════════════════════════════════════════ */
+    .card {
+      background: var(--surface-card); border-radius: var(--radius-lg);
+      border: 1px solid var(--border-card);
+      padding: 16px 16px 18px; position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0;
+      opacity: var(--card-glow-opacity);
+      background-image: var(--card-glow);
+      pointer-events: none; mix-blend-mode: soft-light;
+    }
+
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; position: relative; z-index: 1;
+    }
+    .card-kicker {
+      font-size: 10px; text-transform: uppercase;
+      letter-spacing: var(--tracking-label); color: var(--text-muted); margin-bottom: 2px;
+    }
+    .card-title { font-family: var(--font-heading); font-size: 16px; font-weight: 600; }
+
+    .badge {
+      font-size: 10px; padding: 4px 10px; border-radius: var(--radius-pill);
+      background: var(--badge-bg); border: 1px solid var(--badge-border);
+      display: inline-flex; gap: 6px; align-items: center; color: var(--text-muted);
+    }
+    .badge span { color: var(--brand-gold); }
+
+    .card-body { position: relative; z-index: 1; font-size: 13px; color: var(--text-body); }
+
+    .divider {
+      height: 1px; margin: 10px 0 8px;
+      background: linear-gradient(90deg, transparent, rgba(211,178,111,0.9), transparent);
+      opacity: 0.5;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       BUTTONS
+       ═══════════════════════════════════════════════════════ */
+    .btn {
+      padding: 7px 12px; border-radius: var(--radius-pill);
+      border: 1px solid var(--btn-border); background: var(--btn-bg);
+      color: var(--btn-text); font-family: var(--font-body);
+      font-size: 12px; display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer; transition: border-color 0.15s, background 0.15s, transform 0.08s, box-shadow 0.2s;
+    }
+    .btn.primary {
+      background: var(--btn-primary-bg); border-color: var(--btn-primary-border);
+      color: var(--btn-primary-text); font-weight: 500;
+      box-shadow: 0 0 15px rgba(211,178,111,0.4), 0 0 30px rgba(180,129,226,0.35);
+    }
+    .btn:hover:not(:disabled) { border-color: rgba(255,255,255,0.5); transform: translateY(-0.5px); }
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn:disabled { opacity: 0.5; cursor: default; }
+
+    /* Active theme indicator */
+    .btn.active {
+      box-shadow: 0 0 12px rgba(211,178,111,0.2);
+      border-color: var(--brand-gold);
+    }
+
+    .ritual-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    /* ═══════════════════════════════════════════════════════
+       JOURNAL
+       ═══════════════════════════════════════════════════════ */
+    .journal-input {
+      width: 100%; margin-top: 8px; padding: 10px 11px;
+      border-radius: 10px; border: 1px solid var(--border-input);
+      background: var(--surface-input); color: var(--text);
+      font-family: var(--font-body); font-size: 13px;
+      resize: vertical; min-height: 80px;
+    }
+    .journal-input::placeholder { color: var(--text-faint); }
+
+    .journal-controls {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-top: 8px;
+    }
+    .journal-controls-left { display: flex; align-items: center; gap: 8px; }
+    .journal-controls select {
+      padding: 6px 8px; border-radius: var(--radius-sm); font-size: 12px;
+      border: 1px solid var(--border-input); background: var(--surface-input);
+      color: var(--text); font-family: var(--font-body);
+    }
+
+    .journal-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; color: var(--text-muted); margin-top: 6px;
+    }
+
+    .journal-list {
+      margin-top: 10px; max-height: 160px; overflow-y: auto; padding-right: 4px;
+    }
+    .journal-entry {
+      border-radius: 10px; padding: 8px 9px; margin-bottom: 6px;
+      background: var(--journal-entry-bg);
+      border: 1px solid var(--journal-entry-border); font-size: 12px;
+    }
+    .journal-entry-header {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 10px; color: var(--text-muted); margin-bottom: 4px;
+    }
+    .journal-entry-header .delete-btn {
+      cursor: pointer; font-size: 14px; line-height: 1;
+      color: var(--text-muted); background: none; border: none;
+      padding: 0 2px; transition: color 0.15s;
+    }
+    .journal-entry-header .delete-btn:hover { color: var(--error); }
+    .journal-entry-body { font-size: 12px; }
+
+    /* ═══════════════════════════════════════════════════════
+       SIDEBAR
+       ═══════════════════════════════════════════════════════ */
+    .side {
+      border-left: 1px solid var(--border-subtle);
+      padding-left: 20px; display: flex; flex-direction: column; gap: 16px;
+    }
+    @media (max-width: 880px) {
+      .side { border-left: none; border-top: 1px solid var(--border-subtle); padding-left: 0; padding-top: 18px; }
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       LOGIN CARD
+       ═══════════════════════════════════════════════════════ */
+    .login-card {
+      border-radius: var(--radius-lg); padding: 16px 16px 18px;
+      background: var(--surface-card-alt); border: 1px solid var(--border-card);
+    }
+    .login-header { font-size: 13px; margin-bottom: 6px; }
+    .login-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; font-size: 12px; }
+    .field label { color: var(--text-muted); }
+    .field input, .field select {
+      padding: 7px 9px; border-radius: 10px;
+      border: 1px solid var(--border-input);
+      background: var(--surface-input); color: var(--text);
+      font-family: var(--font-body); font-size: 13px;
+    }
+    .field input::placeholder { color: var(--text-faint); }
+
+    .login-actions { display: flex; gap: 8px; margin-top: 8px; margin-bottom: 6px; }
+    .login-status { font-size: 11px; color: var(--text-muted); min-height: 16px; margin-top: 6px; }
+    .login-status.error { color: var(--error); }
+    .login-status.success { color: var(--success); }
+
+    .session-pill {
+      margin-top: 6px; font-size: 11px; padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--session-pill-bg);
+      border: 1px dashed rgba(211,178,111,0.4);
+      display: inline-flex; gap: 6px; align-items: center; color: var(--text-muted);
+    }
+    .session-pill span { color: var(--brand-gold); }
+
+    .logged-in-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+    /* ═══════════════════════════════════════════════════════
+       ASTRO CARD
+       ═══════════════════════════════════════════════════════ */
+    .astro-card {
+      border-radius: var(--radius-lg); padding: 16px 16px 18px;
+      background: var(--astro-card-bg); border: 1px solid var(--border-card);
+      position: relative; overflow: hidden;
+    }
+    .astro-orbit {
+      position: absolute; width: 160px; height: 160px; border-radius: 50%;
+      border: 1px dashed rgba(211,178,111,0.35); top: -60px; right: -40px; opacity: 0.9;
+    }
+    .astro-planet {
+      position: absolute; width: 26px; height: 26px; border-radius: 50%;
+      background: radial-gradient(circle, #d3b26f, #8c6239);
+      top: 18px; right: 26px;
+      box-shadow: 0 0 22px rgba(211,178,111,0.9);
+    }
+    .astro-content { position: relative; z-index: 1; font-size: 13px; color: var(--astro-body); }
+    .astro-grid { display: grid; grid-template-columns: 1.2fr 1.1fr; gap: 10px; margin-top: 8px; }
+    .astro-chip {
+      font-size: 11px; padding: 5px 9px; border-radius: var(--radius-pill);
+      border: 1px solid var(--badge-border);
+      background: var(--astro-chip-bg);
+      display: inline-flex; justify-content: space-between; gap: 6px; width: 100%;
+      color: var(--text-muted);
+    }
+    .astro-chip strong { color: var(--brand-gold); font-weight: 500; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .tag {
+      padding: 2px 8px; border-radius: var(--radius-pill);
+      border: 1px solid var(--badge-border);
+      font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.14em; color: var(--text-muted);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       OFFER CARD
+       ═══════════════════════════════════════════════════════ */
+    .offer-card {
+      border-radius: var(--radius-lg); padding: 16px 16px 18px;
+      background: var(--offer-card-bg); border: 1px solid var(--border-card);
+      font-size: 13px; color: var(--offer-body);
+    }
+    .offer-body p { line-height: 1.5; }
+    .offer-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; color: var(--text-muted); margin-top: 10px;
+    }
+    .offer-pill {
+      padding: 4px 10px; border-radius: var(--radius-pill);
+      border: 1px solid rgba(211,178,111,0.4); background: var(--offer-pill-bg);
+    }
+    .offer-cta { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* ═══════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════ */
+    .portal-footer {
+      margin-top: 18px; padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center; font-size: 11px; color: var(--text-muted);
+    }
+    .portal-footer a { color: var(--text-muted); text-decoration: none; }
+    .portal-footer a:hover { color: var(--brand-gold); }
+
+    /* ═══════════════════════════════════════════════════════
+       COMMUNITY PULSE
+       ═══════════════════════════════════════════════════════ */
+    .community-pulse {
+      margin-bottom: 18px; padding: 10px 14px;
+      border-radius: var(--radius-md); border: 1px solid var(--border-subtle);
+      background: var(--surface-input);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .pulse-row {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; line-height: 1;
+    }
+    .pulse-row-left {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .pulse-dot {
+      width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+    }
+    .pulse-dot--gold { background: var(--brand-gold); box-shadow: 0 0 6px rgba(211,178,111,0.6); }
+    .pulse-dot--sage { background: var(--brand-sage); box-shadow: 0 0 6px rgba(151,179,154,0.6); }
+    .pulse-dot--rose { background: var(--brand-rose); box-shadow: 0 0 6px rgba(200,140,174,0.6); }
+    .pulse-label { color: var(--text-muted); }
+    .pulse-value { font-weight: 600; color: var(--text); white-space: nowrap; transition: opacity 0.3s; }
+    .pulse-value.tick { opacity: 0.5; }
+
+    /* Live feed */
+    .live-feed {
+      margin-top: 4px; padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+      max-height: 54px; overflow: hidden; position: relative;
+    }
+    .live-feed-item {
+      font-size: 11px; color: var(--text-muted); line-height: 1.5;
+      animation: feedSlideIn 0.4s ease-out;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .live-feed-item .feed-dot {
+      width: 4px; height: 4px; border-radius: 50%; flex-shrink: 0;
+      background: var(--brand-sage); box-shadow: 0 0 4px rgba(151,179,154,0.5);
+    }
+    .live-feed-item .feed-name { color: var(--brand-gold); font-weight: 500; }
+    .live-feed-item .feed-time { color: var(--text-faint); margin-left: auto; font-size: 10px; }
+    @keyframes feedSlideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       MORNING RITUAL OVERLAY
+       ═══════════════════════════════════════════════════════ */
+    .ritual-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .ritual-overlay.open { opacity: 1; pointer-events: auto; }
+    .ritual-overlay-bg {
+      position: absolute; inset: 0;
+      background: rgba(4, 2, 8, 0.94);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    }
+    .ritual-panel {
+      position: relative; z-index: 1;
+      width: 90%; max-width: 520px;
+      padding: 36px 32px; border-radius: var(--radius-xl);
+      border: 1px solid rgba(211,178,111,0.25);
+      background: radial-gradient(circle at top, #1d1231 0%, #07030f 60%);
+      text-align: center; color: #f6f3ff;
+    }
+    body.theme-light .ritual-panel {
+      background: radial-gradient(circle at top, #fdfbff 0%, #ebe5f5 60%);
+      color: #261f3a; border-color: rgba(151,179,154,0.5);
+    }
+    .ritual-panel-close {
+      position: absolute; top: 14px; right: 18px;
+      background: none; border: none; color: var(--text-muted); font-size: 22px;
+      cursor: pointer; line-height: 1;
+    }
+    .ritual-panel-close:hover { color: var(--brand-gold); }
+
+    /* Progress bar */
+    .ritual-progress { display: flex; gap: 6px; margin-bottom: 28px; }
+    .ritual-progress-dot {
+      flex: 1; height: 4px; border-radius: 2px;
+      background: rgba(211,178,111,0.15); transition: background 0.3s;
+    }
+    .ritual-progress-dot.done { background: var(--brand-gold); }
+    .ritual-progress-dot.active {
+      background: var(--brand-gold);
+      box-shadow: 0 0 8px rgba(211,178,111,0.5);
+    }
+
+    /* Step content */
+    .ritual-step-label {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em;
+      color: var(--brand-sage); margin-bottom: 8px;
+    }
+    .ritual-step-title {
+      font-family: var(--font-heading); font-size: 22px; margin-bottom: 12px;
+    }
+    .ritual-step-body {
+      font-size: 14px; color: #c5bde0; line-height: 1.6; margin-bottom: 20px;
+    }
+    body.theme-light .ritual-step-body { color: #5a4e73; }
+
+    /* Breathing orb */
+    .breath-orb-wrap { display: flex; justify-content: center; margin-bottom: 20px; }
+    .breath-orb {
+      width: 100px; height: 100px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(211,178,111,0.25), transparent 70%);
+      border: 1.5px solid rgba(211,178,111,0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 500; color: var(--brand-gold);
+    }
+    .breath-orb.inhale { animation: breathIn 4s ease-in-out forwards; }
+    .breath-orb.exhale { animation: breathOut 4s ease-in-out forwards; }
+    .breath-orb.hold   { animation: breathHold 2s ease-in-out forwards; }
+    @keyframes breathIn {
+      from { transform: scale(0.7); opacity: 0.5; }
+      to   { transform: scale(1.2); opacity: 1; }
+    }
+    @keyframes breathOut {
+      from { transform: scale(1.2); opacity: 1; }
+      to   { transform: scale(0.7); opacity: 0.5; }
+    }
+    @keyframes breathHold {
+      0%, 100% { transform: scale(1.2); opacity: 1; }
+      50%      { transform: scale(1.15); opacity: 0.9; }
+    }
+
+    /* Timer */
+    .ritual-timer {
+      font-size: 28px; font-weight: 600; letter-spacing: 0.04em;
+      color: var(--brand-gold); margin-bottom: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Intention input inside ritual */
+    .ritual-intention {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid rgba(211,178,111,0.26);
+      background: rgba(5,5,9,0.9); color: #f6f3ff;
+      font-family: var(--font-body); font-size: 14px;
+      resize: none; min-height: 70px; margin-bottom: 16px;
+    }
+    body.theme-light .ritual-intention {
+      background: rgba(247,245,255,0.95); color: #261f3a;
+      border-color: rgba(151,179,154,0.7);
+    }
+    .ritual-intention::placeholder { color: var(--text-faint); }
+
+    /* Checklist */
+    .ritual-checklist { text-align: left; margin-bottom: 20px; }
+    .ritual-check-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 0; font-size: 13px;
+      border-bottom: 1px solid rgba(211,178,111,0.1);
+    }
+    .ritual-check-item:last-child { border-bottom: none; }
+    .check-icon {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 1.5px solid rgba(211,178,111,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    .check-icon.done {
+      background: var(--brand-gold); border-color: var(--brand-gold);
+      color: #050308;
+    }
+    .check-label { color: var(--text-muted); transition: color 0.2s; }
+    .check-label.done { color: var(--text); text-decoration: line-through; text-decoration-color: rgba(211,178,111,0.4); }
+
+    /* Ritual overlay buttons */
+    .ritual-btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+    /* ═══════════════════════════════════════════════════════
+       UTILITIES
+       ═══════════════════════════════════════════════════════ */
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="theme-dark">
+  <div class="shell">
+    <div class="inner">
+      <!-- ════════════════════ LEFT: Main dashboard ════════════════════ -->
+      <div>
+        <div class="brand">
+          <div class="sigil"></div>
+          <div class="brand-text">
+            <h1>Herban Mystic</h1>
+            <span>Prosperity Portal</span>
+          </div>
+        </div>
+
+        <!-- ──── Community Pulse ──── -->
+        <div class="community-pulse" id="community-pulse">
+          <div class="pulse-row">
+            <span class="pulse-row-left"><span class="pulse-dot pulse-dot--sage"></span><span class="pulse-label">Mystics active today</span></span>
+            <span class="pulse-value" id="pulse-active">247</span>
+          </div>
+          <div class="pulse-row">
+            <span class="pulse-row-left"><span class="pulse-dot pulse-dot--gold"></span><span class="pulse-label">Community streak</span></span>
+            <span class="pulse-value" id="pulse-streak">18 days</span>
+          </div>
+          <div class="pulse-row">
+            <span class="pulse-row-left"><span class="pulse-dot pulse-dot--rose"></span><span class="pulse-label">Rituals completed today</span></span>
+            <span class="pulse-value" id="pulse-rituals">189</span>
+          </div>
+          <div class="pulse-row">
+            <span class="pulse-row-left"><span class="pulse-dot pulse-dot--gold"></span><span class="pulse-label">Micro-wins this week</span></span>
+            <span class="pulse-value" id="pulse-wins">1,043</span>
+          </div>
+          <div class="pulse-row">
+            <span class="pulse-row-left"><span class="pulse-dot pulse-dot--sage"></span><span class="pulse-label">Top archetype this week</span></span>
+            <span class="pulse-value" id="pulse-archetype">Oracle</span>
+          </div>
+          <div class="live-feed" id="live-feed"></div>
+        </div>
+
+        <div class="welcome">
+          <h2 id="welcome-heading">Welcome, mystic.</h2>
+          <p id="welcome-sub">
+            Anchor into your <strong>Prosperity Current</strong> with today's ritual,
+            cosmic snapshot, and a gentle nudge toward your next aligned offer.
+          </p>
+        </div>
+
+        <div class="pill-row">
+          <div class="pill" id="pill-field">
+            <span class="pill-dot"></span>
+            <span id="pill-field-text">Today's field: Transmutation Energy</span>
+          </div>
+          <div class="pill" id="pill-depth">
+            <span class="pill-dot"></span>
+            <span id="pill-depth-text">Standard Practice (5-10 min)</span>
+          </div>
+        </div>
+
+        <div class="grid">
+          <!-- ──── Daily Prosperity Ritual ──── -->
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-kicker">Daily Prosperity Ritual</div>
+                <div class="card-title">Today's Money Magic Sequence</div>
+              </div>
+              <div class="badge">Day <span id="ritual-day">001</span> · Portal</div>
+            </div>
+            <div class="card-body">
+              <div id="ritual-depth-label" class="card-kicker" style="margin-bottom:6px;"></div>
+              <p id="ritual-text">
+                Light a candle, place your hand over your heart, and speak a one-sentence
+                intention that begins with "I am safe to receive..." Then, transfer that
+                intention into your notes or altar space as a single key phrase.
+              </p>
+              <div class="divider"></div>
+              <div class="ritual-actions">
+                <button class="btn primary" id="btn-complete-ritual">✓ Mark ritual complete</button>
+                <button class="btn" id="btn-new-ritual">⟳ Shuffle a fresh ritual</button>
+                <button class="btn" id="btn-morning-ritual">✨ Begin morning protocol</button>
+              </div>
+              <div class="journal-meta" style="margin-top:10px;">
+                <span id="ritual-status">Not yet logged for today.</span>
+                <span id="ritual-last-completed"></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ──── Money Magic Journal ──── -->
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-kicker">Integration Notes</div>
+                <div class="card-title">Money Magic Micro-Journal</div>
+              </div>
+              <div class="badge">Last 24h wins</div>
+            </div>
+            <div class="card-body">
+              <p>Log a tiny prosperity win or shift in perception so your nervous system
+              can see the proof that receiving is happening now.</p>
+              <textarea class="journal-input" id="journal-input"
+                placeholder="Example: A past client paid an invoice early; I let it feel easy instead of bracing."></textarea>
+              <div class="journal-controls">
+                <div class="journal-controls-left">
+                  <select id="journal-mood">
+                    <option value="Soft expansion">Soft expansion</option>
+                    <option value="Grateful">Grateful</option>
+                    <option value="Surprised">Surprised</option>
+                    <option value="Grounded">Grounded</option>
+                    <option value="Resistant">Resistant</option>
+                    <option value="Neutral">Neutral</option>
+                  </select>
+                  <button class="btn primary" id="btn-save-journal">Save entry</button>
+                </div>
+              </div>
+              <div class="journal-meta">
+                <span id="journal-count">0 entries logged</span>
+              </div>
+              <div class="journal-list" id="journal-list"></div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="portal-footer">
+          <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">
+            Created with Perplexity Computer
+          </a>
+        </footer>
+      </div>
+
+      <!-- ════════════════════ RIGHT: Auth + Settings + Astro + Offer ════════════════════ -->
+      <aside class="side">
+        <!-- ──── Fake Auth ──── -->
+        <section class="login-card" id="auth-card">
+          <div class="login-header" id="auth-title">Create or enter your portal</div>
+          <div class="login-sub" id="auth-sub">
+            Fake login for this prototype &mdash; your &ldquo;account&rdquo; lives in this browser
+            via localStorage.
+          </div>
+
+          <div id="auth-fields">
+            <div class="field">
+              <label for="auth-name">Mystic name</label>
+              <input id="auth-name" type="text" placeholder="eg. Naiya the Alchemist" />
+            </div>
+            <div class="field">
+              <label for="auth-email">Email</label>
+              <input id="auth-email" type="email" placeholder="you@example.com" />
+            </div>
+            <div class="login-actions">
+              <button class="btn primary" id="btn-auth-login">Enter Prosperity Portal</button>
+              <button class="btn" id="btn-auth-guest">Continue as guest</button>
+            </div>
+          </div>
+
+          <div id="auth-logged-in" class="hidden">
+            <div class="session-pill">
+              <span>Signed in</span> · <span id="session-name">Mystic</span>
+            </div>
+            <div class="logged-in-actions">
+              <button class="btn" id="btn-auth-logout">⎋ Sign out</button>
+              <button class="btn" id="btn-clear-data">Clear all data</button>
+            </div>
+          </div>
+
+          <div class="login-status" id="auth-status"></div>
+        </section>
+
+        <!-- ──── Settings / Profile ──── -->
+        <section class="card" id="settings-card">
+          <div class="card-header">
+            <div>
+              <div class="card-kicker">Settings &amp; Profile</div>
+              <div class="card-title">Tune Your Field</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="field">
+              <label for="settings-archetype">Money archetype</label>
+              <select id="settings-archetype">
+                <option value="Alchemist">The Alchemist</option>
+                <option value="Strategist">The Strategist</option>
+                <option value="Oracle">The Oracle</option>
+                <option value="Builder">The Builder</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="settings-life-path">Life path number</label>
+              <input id="settings-life-path" type="text" placeholder="eg. 7 or 11" />
+            </div>
+            <div class="field">
+              <label for="settings-membership-tier">Membership tier</label>
+              <select id="settings-membership-tier">
+                <option value="Alchemist">Alchemist</option>
+                <option value="Dreamweaver">Dreamweaver</option>
+                <option value="Luminary">Luminary</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="settings-ritual-depth">Ritual depth</label>
+              <select id="settings-ritual-depth">
+                <option value="Micro">Micro (2-3 mins)</option>
+                <option value="Standard">Standard (5-10 mins)</option>
+                <option value="Deep">Deep dive (15+ mins)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Theme</label>
+              <div class="ritual-actions">
+                <button class="btn" id="btn-theme-dark">☾ Dark altar</button>
+                <button class="btn" id="btn-theme-light">☼ Daylight altar</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ──── Astro-Numerology Snapshot ──── -->
+        <section class="astro-card" id="astro-card">
+          <div class="astro-orbit"></div>
+          <div class="astro-planet"></div>
+          <div class="astro-content">
+            <div class="card-kicker">Astro-Numerology Snapshot</div>
+            <div class="card-title" style="margin-bottom:6px;">Today's Prosperity Field</div>
+            <p id="astro-text">
+              The day vibrates with transmutation energy. Your gift is turning invisible value
+              into tangible form. Prioritize the offer, system, or ritual that converts scattered
+              potential into one clear container.
+            </p>
+            <div class="astro-grid">
+              <div class="astro-chip">
+                <span>Archetype</span>
+                <strong id="astro-archetype">Alchemist</strong>
+              </div>
+              <div class="astro-chip">
+                <span>Best move</span>
+                <strong id="astro-move">Transmute one draft into gold</strong>
+              </div>
+            </div>
+            <div class="tag-row">
+              <div class="tag" id="tag-life-path">Life Path: --</div>
+              <div class="tag" id="tag-element">Element: Fire + Earth</div>
+              <div class="tag" id="tag-window">Window: 07:00-11:00</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ──── Offer Spotlight ──── -->
+        <section class="offer-card">
+          <div class="card-kicker">Offer Spotlight</div>
+          <div class="card-title">Herban Mystic Prosperity Lab</div>
+          <div class="offer-body">
+            <p id="offer-copy">
+              A live-contained space to build out your next-level money ecosystem:
+              nervous-system-safe launches, prosperity rituals, and tangible offer
+              architecture &mdash; without abandoning your mystic self.
+            </p>
+          </div>
+          <div class="offer-meta">
+            <div class="offer-pill" id="offer-pill">Next intake: Soft launch</div>
+            <span id="offer-price-hint">Tiered pricing · inquire</span>
+          </div>
+          <div class="offer-cta">
+            <button class="btn primary" id="btn-offer-interested">✧ I want to hear about this</button>
+            <button class="btn" id="btn-offer-someday">Save to Someday list</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Morning Ritual Overlay -->
+  <div class="ritual-overlay" id="ritual-overlay">
+    <div class="ritual-overlay-bg" id="ritual-overlay-bg"></div>
+    <div class="ritual-panel">
+      <button class="ritual-panel-close" id="ritual-close">&times;</button>
+      <div class="ritual-progress" id="ritual-progress"></div>
+      <div id="ritual-step-content"></div>
+      <div class="ritual-btn-row" id="ritual-btn-row"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       APPLICATION LOGIC
+       ═══════════════════════════════════════════════════════ -->
+  <script>
+    (() => {
+      "use strict";
+
+      /* ── Constants ── */
+      const LS_KEY = "hm_prosperity_portal_v4";
+      const $ = (id) => document.getElementById(id);
+
+      /* ── Default state ── */
+      const DEFAULT = {
+        user: null,
+        journal: [],
+        ritual: { lastCompleted: null, dayCount: 1, currentText: "" },
+        settings: {
+          archetype: "Alchemist",
+          lifePath: "",
+          ritualDepth: "Standard",
+          membershipTier: "Alchemist",
+          theme: "dark"
+        },
+        offer: { status: null }
+      };
+
+      /* ── Ritual content pools keyed by depth ── */
+      const RITUALS = {
+        Micro: [
+          "Place one hand on your heart, one on your belly. Three breaths. On the last exhale whisper: 'I am safe to receive.'",
+          "Open your banking app for 30 seconds. Name every number as neutral data. Close without spiraling.",
+          "Send one money-related text you've been avoiding. Just one. Then close the app.",
+          "Write a single sentence that begins: 'Money is allowed to...' Let whatever comes, come.",
+          "Look at something you bought this week. Say 'thank you' to the money that made it possible."
+        ],
+        Standard: [
+          "Write down three ways money has already supported your magic this week, even if small. Bless each one. Then name one new container you want money to fill next.",
+          "Do a 3-breath nervous-system reset: inhale to 4, exhale to 8, three times. On each exhale, imagine money pressure leaving through your feet. Journal what shifted.",
+          "Choose one tiny money task you have been avoiding (email reply, invoice, DM) and complete it while repeating: 'I am allowed to be seen and paid for my work.' Journal what shifted.",
+          "Light a candle. Place your hand over your heart and speak a one-sentence intention beginning with 'I am safe to receive...' Anchor it in your notes as a single sigil-like phrase.",
+          "Open your banking app for 60 seconds. Name every number as neutral data. Close the app without spiraling. Note one thing that feels more resourced than last year."
+        ],
+        Deep: [
+          "Review your last 30 days of transactions. For each one, label it: 'nourishing', 'neutral', or 'leaking.' Journal on the pattern. What one shift would move a 'leaking' item into 'nourishing'?",
+          "Write a letter to money as if it were a person. Tell it what you're afraid of, what you're grateful for, and what you'd like to build together. Read it aloud.",
+          "Map your current money ecosystem: income streams, recurring costs, savings, debts. Circle the one area that feels most alive. Write 3 next steps for that area only.",
+          "Sit with your pricing for 15 minutes. Does each number feel like a 'yes' in your body? Adjust one price point to match your current energetic capacity. Journal why.",
+          "Create a 'prosperity altar' — physical or digital. Place 5 items that represent abundance to you. Photograph it. Write the story each item tells about your relationship with money."
+        ]
+      };
+
+      /* ── Astro data keyed by archetype ── */
+      const ASTRO = {
+        Alchemist: {
+          text: "The day vibrates with transmutation energy. Your gift is turning invisible value into tangible form. Prioritize the offer, system, or ritual that converts scattered potential into one clear container.",
+          move: "Transmute one draft into gold",
+          element: "Fire + Earth",
+          field: "Transmutation Energy"
+        },
+        Strategist: {
+          text: "Today's field rewards precision and structure. Your superpower is seeing the system behind the magic. Build one framework, automate one step, or simplify one workflow that lets prosperity move with less friction.",
+          move: "Architect one system upgrade",
+          element: "Air + Earth",
+          field: "Strategic Clarity"
+        },
+        Oracle: {
+          text: "Today's field is deeply receptive. Your intuition is your competitive advantage. Sit still long enough to hear the next right move before you strategize it. Trust the download.",
+          move: "Follow the quietest signal",
+          element: "Water + Ether",
+          field: "Deep Receiving"
+        },
+        Builder: {
+          text: "Today's energy is grounded and productive. Your gift is making things real. Focus on shipping: publish one piece, send one pitch, finalize one offer. Completion is your magic today.",
+          move: "Ship one tangible thing",
+          element: "Earth + Metal",
+          field: "Grounded Momentum"
+        }
+      };
+
+      /* ── Life path flavor map ── */
+      const LIFE_PATHS = {
+        "1": "Pioneer drive", "2": "Partnership flow", "3": "Creative spark",
+        "4": "Foundation power", "5": "Freedom frequency", "6": "Nurture wealth",
+        "7": "Mystic depth", "8": "Abundance mastery", "9": "Wisdom giving",
+        "11": "Intuitive channel", "22": "Master builder", "33": "Cosmic healer"
+      };
+
+      /* ── Tier-aware copy ── */
+      const TIER_COPY = {
+        Alchemist: {
+          welcome: 'Anchor into your <strong>Prosperity Current</strong> with today\'s ritual, cosmic snapshot, and one grounded next step into money magic.',
+          offer: "As an Alchemist, your Portal is focused on transmuting old money stories into neutral data and gentle, nervous-system-safe action.",
+          pill: "Alchemist tier focus"
+        },
+        Dreamweaver: {
+          welcome: 'Welcome back to the dream lab. Your <strong>Prosperity Current</strong> today pulls you toward bolder offers and more visible magic.',
+          offer: "As a Dreamweaver, your Portal wants you playing with launch visions, future timelines, and offers that feel like spellwork not spreadsheets.",
+          pill: "Dreamweaver tier focus"
+        },
+        Luminary: {
+          welcome: 'You\'re seated at the Luminary altar. Your <strong>Prosperity Current</strong> now is about leadership, legacy, and being seen in your full magic.',
+          offer: "As a Luminary, the Portal orients you toward high-impact moves, simplified ecosystems, and mentorship-level prosperity work.",
+          pill: "Luminary tier focus"
+        }
+      };
+
+      /* ── State management ── */
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(LS_KEY);
+          if (!raw) return structuredClone(DEFAULT);
+          const parsed = JSON.parse(raw);
+          return {
+            ...structuredClone(DEFAULT),
+            ...parsed,
+            settings: { ...DEFAULT.settings, ...(parsed.settings || {}) },
+            ritual:   { ...DEFAULT.ritual, ...(parsed.ritual || {}) },
+            offer:    { ...DEFAULT.offer, ...(parsed.offer || {}) }
+          };
+        } catch { return structuredClone(DEFAULT); }
+      }
+      function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch {} }
+      let state = loadState();
+
+      /* ── Helpers ── */
+      function esc(str) {
+        const d = document.createElement("div");
+        d.textContent = str;
+        return d.innerHTML;
+      }
+
+      function randomFrom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+      /* ── Theme ── */
+      function applyTheme(theme) {
+        document.body.classList.remove("theme-dark", "theme-light");
+        document.body.classList.add(theme === "light" ? "theme-light" : "theme-dark");
+        $("btn-theme-dark").classList.toggle("active", theme !== "light");
+        $("btn-theme-light").classList.toggle("active", theme === "light");
+      }
+
+      /* ── Astro ── */
+      function updateAstro() {
+        const arch = state.settings.archetype || "Alchemist";
+        const data = ASTRO[arch] || ASTRO.Alchemist;
+        $("astro-text").textContent = data.text;
+        $("astro-archetype").textContent = arch;
+        $("astro-move").textContent = data.move;
+        $("tag-element").textContent = "Element: " + data.element;
+        $("tag-window").textContent = "Window: 07:00-11:00";
+
+        // Life path
+        const lp = state.settings.lifePath || "";
+        const flavor = LIFE_PATHS[lp];
+        $("tag-life-path").textContent = flavor ? "Life Path: " + lp + " - " + flavor : "Life Path: --";
+
+        // Pill field text
+        $("pill-field-text").textContent = "Today's field: " + data.field;
+      }
+
+      /* ── Tier-aware copy ── */
+      function updateTierCopy() {
+        const tier = state.settings.membershipTier || "Alchemist";
+        const copy = TIER_COPY[tier] || TIER_COPY.Alchemist;
+        // Only update welcome sub if user is logged in (not the default greeting)
+        if (state.user) {
+          $("welcome-sub").innerHTML = copy.welcome;
+        }
+        // Only update offer copy if no offer action has been taken
+        if (!state.offer.status) {
+          $("offer-copy").textContent = copy.offer;
+          $("offer-pill").textContent = copy.pill;
+        }
+      }
+
+      /* ── Ritual depth ── */
+      function depthLabel(d) {
+        return d === "Micro" ? "Micro (2-3 mins)" : d === "Deep" ? "Deep dive (15+ mins)" : "Standard (5-10 mins)";
+      }
+      function depthUpper(d) {
+        return d === "Micro" ? "MICRO (2-3 MIN)" : d === "Deep" ? "DEEP DIVE (15+ MIN)" : "STANDARD PRACTICE (5-10 MIN)";
+      }
+
+      function updateRitualDepthUI() {
+        const d = state.settings.ritualDepth || "Standard";
+        $("pill-depth-text").textContent = depthLabel(d);
+        $("ritual-depth-label").textContent = depthUpper(d);
+      }
+
+      function shuffleRitual() {
+        const pool = RITUALS[state.settings.ritualDepth] || RITUALS.Standard;
+        const text = randomFrom(pool);
+        $("ritual-text").textContent = text;
+        state.ritual.currentText = text;
+        save();
+      }
+
+      /* ── Ritual UI ── */
+      function updateRitualUI() {
+        const today = new Date().toDateString();
+        const done = state.ritual.lastCompleted === today;
+        $("ritual-day").textContent = String(state.ritual.dayCount).padStart(3, "0");
+        $("btn-complete-ritual").disabled = done;
+        $("btn-complete-ritual").textContent = done ? "✓ Ritual complete for today" : "✓ Mark ritual complete";
+        $("ritual-status").textContent = done
+          ? "Ritual logged for today. Let your nervous system feel the win."
+          : "Not yet logged for today.";
+        $("ritual-last-completed").textContent = state.ritual.lastCompleted
+          ? "Last: " + state.ritual.lastCompleted
+          : "";
+
+        // Restore persisted ritual text
+        if (state.ritual.currentText) {
+          $("ritual-text").textContent = state.ritual.currentText;
+        }
+
+        updateRitualDepthUI();
+      }
+
+      /* ── Journal UI ── */
+      function updateJournalUI() {
+        $("journal-count").textContent = state.journal.length + " entries logged";
+        const list = $("journal-list");
+        list.innerHTML = "";
+        [...state.journal].reverse().forEach((entry, i) => {
+          const idx = state.journal.length - 1 - i;
+          const div = document.createElement("div");
+          div.className = "journal-entry";
+          div.innerHTML =
+            '<div class="journal-entry-header">' +
+              '<span>' + esc(new Date(entry.createdAt).toLocaleString()) + ' · ' + esc(entry.mood || "Neutral") + '</span>' +
+              '<button class="delete-btn" data-idx="' + idx + '" title="Delete entry">&times;</button>' +
+            '</div>' +
+            '<div class="journal-entry-body">' + esc(entry.text) + '</div>';
+          list.appendChild(div);
+        });
+      }
+
+      function saveJournalEntry() {
+        const text = $("journal-input").value.trim();
+        if (!text) return;
+        const mood = $("journal-mood").value;
+        state.journal.push({
+          id: Date.now(),
+          text,
+          mood,
+          createdAt: new Date().toISOString()
+        });
+        $("journal-input").value = "";
+        save();
+        updateJournalUI();
+      }
+
+      /* ── Auth UI ── */
+      function updateAuthUI() {
+        const loggedIn = !!state.user;
+        $("auth-fields").classList.toggle("hidden", loggedIn);
+        $("auth-logged-in").classList.toggle("hidden", !loggedIn);
+        $("auth-status").textContent = "";
+        $("auth-status").className = "login-status";
+
+        if (loggedIn) {
+          const name = state.user.name || "Mystic";
+          $("session-name").textContent = name;
+          $("welcome-heading").textContent = "Welcome back, " + esc(name) + ".";
+          $("auth-title").textContent = "You're in the Prosperity Portal";
+          $("auth-sub").innerHTML = "Session stored locally. When you're ready for a real login system, this flow plugs into true auth.";
+        } else {
+          $("welcome-heading").textContent = "Welcome, mystic.";
+          $("welcome-sub").innerHTML = 'Anchor into your <strong>Prosperity Current</strong> with today\'s ritual, cosmic snapshot, and a gentle nudge toward your next aligned offer.';
+          $("auth-title").textContent = "Create or enter your portal";
+          $("auth-sub").innerHTML = 'Fake login for this prototype &mdash; your &ldquo;account&rdquo; lives in this browser via localStorage.';
+        }
+
+        updateTierCopy();
+      }
+
+      /* ── Offer UI ── */
+      function updateOfferUI() {
+        const s = state.offer.status;
+        if (s === "interested") {
+          $("btn-offer-interested").disabled = true;
+          $("btn-offer-someday").disabled = true;
+        } else if (s === "someday") {
+          $("btn-offer-interested").disabled = true;
+          $("btn-offer-someday").disabled = true;
+        }
+      }
+
+      /* ── Settings sync ── */
+      function syncSettingsUI() {
+        const s = state.settings;
+        $("settings-archetype").value = s.archetype || "Alchemist";
+        $("settings-life-path").value = s.lifePath || "";
+        $("settings-membership-tier").value = s.membershipTier || "Alchemist";
+        $("settings-ritual-depth").value = s.ritualDepth || "Standard";
+      }
+
+      /* ═══════════════════ EVENT LISTENERS ═══════════════════ */
+
+      /* Auth */
+      $("btn-auth-login").addEventListener("click", () => {
+        const name = $("auth-name").value.trim();
+        const email = $("auth-email").value.trim();
+        if (!name || !email) {
+          $("auth-status").textContent = "Add at least a name and email to enter the portal.";
+          $("auth-status").className = "login-status error";
+          return;
+        }
+        state.user = { name, email, createdAt: state.user?.createdAt || new Date().toISOString() };
+        save();
+        $("auth-status").textContent = "Portal opened. Your state is now linked.";
+        $("auth-status").className = "login-status success";
+        updateAuthUI();
+      });
+
+      $("btn-auth-guest").addEventListener("click", () => {
+        state.user = { name: "Guest Mystic", email: "guest@herbanmystic.local", createdAt: new Date().toISOString() };
+        save();
+        updateAuthUI();
+      });
+
+      $("btn-auth-logout").addEventListener("click", () => {
+        state.user = null;
+        save();
+        updateAuthUI();
+      });
+
+      $("btn-clear-data").addEventListener("click", () => {
+        localStorage.removeItem(LS_KEY);
+        state = structuredClone(DEFAULT);
+        syncSettingsUI();
+        applyTheme("dark");
+        updateAuthUI();
+        updateRitualUI();
+        updateJournalUI();
+        updateAstro();
+        updateOfferUI();
+        $("btn-offer-interested").disabled = false;
+        $("btn-offer-someday").disabled = false;
+        $("auth-status").textContent = "All data cleared. Fresh start.";
+        $("auth-status").className = "login-status success";
+      });
+
+      /* Ritual */
+      $("btn-complete-ritual").addEventListener("click", () => {
+        const today = new Date().toDateString();
+        if (state.ritual.lastCompleted !== today) {
+          state.ritual.lastCompleted = today;
+          state.ritual.dayCount = (state.ritual.dayCount || 1) + 1;
+          save();
+          updateRitualUI();
+        }
+      });
+
+      $("btn-new-ritual").addEventListener("click", shuffleRitual);
+
+      /* Journal */
+      $("btn-save-journal").addEventListener("click", saveJournalEntry);
+      $("journal-input").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); saveJournalEntry(); }
+      });
+      $("journal-list").addEventListener("click", (e) => {
+        const btn = e.target.closest(".delete-btn");
+        if (!btn) return;
+        const idx = parseInt(btn.dataset.idx, 10);
+        if (!isNaN(idx) && idx >= 0 && idx < state.journal.length) {
+          state.journal.splice(idx, 1);
+          save();
+          updateJournalUI();
+        }
+      });
+
+      /* Settings */
+      $("settings-archetype").addEventListener("change", (e) => {
+        state.settings.archetype = e.target.value;
+        save(); updateAstro();
+      });
+
+      $("settings-life-path").addEventListener("change", (e) => {
+        state.settings.lifePath = e.target.value.trim();
+        save(); updateAstro();
+      });
+
+      $("settings-membership-tier").addEventListener("change", (e) => {
+        state.settings.membershipTier = e.target.value;
+        save(); updateTierCopy();
+      });
+
+      $("settings-ritual-depth").addEventListener("change", (e) => {
+        state.settings.ritualDepth = e.target.value;
+        save();
+        updateRitualDepthUI();
+        shuffleRitual();
+      });
+
+      /* Theme */
+      $("btn-theme-dark").addEventListener("click", () => {
+        state.settings.theme = "dark"; save(); applyTheme("dark");
+      });
+      $("btn-theme-light").addEventListener("click", () => {
+        state.settings.theme = "light"; save(); applyTheme("light");
+      });
+
+      /* Offer */
+      $("btn-offer-interested").addEventListener("click", () => {
+        state.offer.status = "interested"; save();
+        $("btn-offer-interested").disabled = true;
+        $("btn-offer-someday").disabled = true;
+      });
+      $("btn-offer-someday").addEventListener("click", () => {
+        state.offer.status = "someday"; save();
+        $("btn-offer-interested").disabled = true;
+        $("btn-offer-someday").disabled = true;
+      });
+
+      /* ═════════ LIVE PULSE + FEED ═════════ */
+
+      const PULSE_DATA = {
+        active:  { el: "pulse-active",  base: 247, min: 1, max: 4, suffix: "" },
+        rituals: { el: "pulse-rituals", base: 189, min: 1, max: 3, suffix: "" },
+        wins:    { el: "pulse-wins",    base: 1043, min: 2, max: 8, suffix: "" }
+      };
+      let pulseCounts = {};
+      for (const [k, v] of Object.entries(PULSE_DATA)) pulseCounts[k] = v.base;
+
+      function tickPulse() {
+        for (const [k, cfg] of Object.entries(PULSE_DATA)) {
+          if (Math.random() < 0.6) {
+            const bump = cfg.min + Math.floor(Math.random() * (cfg.max - cfg.min + 1));
+            pulseCounts[k] += bump;
+            const el = $(cfg.el);
+            el.textContent = pulseCounts[k].toLocaleString() + cfg.suffix;
+            el.classList.add("tick");
+            setTimeout(() => el.classList.remove("tick"), 300);
+          }
+        }
+      }
+      setInterval(tickPulse, 4000 + Math.random() * 3000);
+
+      /* Live feed */
+      const FEED_NAMES = ["Naiya","Luna","Jade","River","Sage","Aria","Ember","Celeste","Ivy","Soleil","Thea","Wren","Aurora","Kai","Dahlia"];
+      const FEED_ACTIONS = [
+        "completed her morning ritual","logged a micro-win","set a new intention",
+        "completed a deep dive","joined the portal","shifted an old money story",
+        "completed breathwork","saved a journal entry","anchored an intention",
+        "finished the morning protocol","blessed her bank account"
+      ];
+      const feedEl = $("live-feed");
+      let feedCount = 0;
+
+      function addFeedItem() {
+        const name = randomFrom(FEED_NAMES);
+        const action = randomFrom(FEED_ACTIONS);
+        const mins = Math.floor(Math.random() * 8) + 1;
+        const item = document.createElement("div");
+        item.className = "live-feed-item";
+        item.innerHTML = '<span class="feed-dot"></span><span><span class="feed-name">' + esc(name) + '</span> ' + esc(action) + '</span><span class="feed-time">' + mins + 'm ago</span>';
+        feedEl.prepend(item);
+        feedCount++;
+        // Keep max 3 items
+        while (feedEl.children.length > 3) feedEl.removeChild(feedEl.lastChild);
+      }
+
+      // Seed 2 initial items
+      addFeedItem(); addFeedItem();
+      setInterval(addFeedItem, 6000 + Math.random() * 5000);
+
+      /* ═════════ MORNING RITUAL PROTOCOL ═════════ */
+
+      const MORNING_STEPS = [
+        {
+          id: "breathwork",
+          label: "Step 1 of 4",
+          title: "Nervous System Reset",
+          body: "Three rounds of box breathing to drop into your body. Inhale for 4 counts, hold for 2, exhale for 4. Follow the orb.",
+          type: "breathwork",
+          checkLabel: "Breathwork complete"
+        },
+        {
+          id: "intention",
+          label: "Step 2 of 4",
+          title: "Set Your Prosperity Intention",
+          body: "Write a single sentence that begins with \"I am safe to receive...\" Let whatever comes, come. Don't edit. Don't perform.",
+          type: "intention",
+          checkLabel: "Intention anchored"
+        },
+        {
+          id: "gratitude",
+          label: "Step 3 of 4",
+          title: "Gratitude Scan",
+          body: "Name three ways money has already supported your magic this week. Even small things — coffee, candles, Wi-Fi. Bless each one silently.",
+          type: "timed",
+          timerSec: 60,
+          checkLabel: "Gratitude scan done"
+        },
+        {
+          id: "close",
+          label: "Step 4 of 4",
+          title: "Seal & Release",
+          body: "Place your hand on your heart. Whisper: \"I am open. I am ready. I receive.\" Take one deep breath and let go. Your morning altar is set.",
+          type: "close",
+          checkLabel: "Morning protocol sealed"
+        }
+      ];
+
+      let ritualStep = 0;
+      let ritualChecks = [false, false, false, false];
+      let breathTimer = null;
+      let stepTimer = null;
+
+      function openRitualOverlay() {
+        ritualStep = 0;
+        ritualChecks = [false, false, false, false];
+        $("ritual-overlay").classList.add("open");
+        renderRitualStep();
+      }
+
+      function closeRitualOverlay() {
+        $("ritual-overlay").classList.remove("open");
+        if (breathTimer) { clearInterval(breathTimer); breathTimer = null; }
+        if (stepTimer) { clearInterval(stepTimer); stepTimer = null; }
+      }
+
+      function renderRitualProgress() {
+        const bar = $("ritual-progress");
+        bar.innerHTML = "";
+        MORNING_STEPS.forEach((_, i) => {
+          const dot = document.createElement("div");
+          dot.className = "ritual-progress-dot" + (i < ritualStep ? " done" : i === ritualStep ? " active" : "");
+          bar.appendChild(dot);
+        });
+      }
+
+      function renderRitualStep() {
+        renderRitualProgress();
+        const step = MORNING_STEPS[ritualStep];
+        const content = $("ritual-step-content");
+        const btnRow = $("ritual-btn-row");
+
+        if (!step) {
+          // All done — show checklist summary
+          content.innerHTML =
+            '<div class="ritual-step-label">Protocol Complete</div>' +
+            '<div class="ritual-step-title">Your Altar Is Set</div>' +
+            '<div class="ritual-step-body">You showed up for yourself today. Let your nervous system absorb this win.</div>' +
+            '<div class="ritual-checklist" id="ritual-checklist-summary"></div>';
+          const cl = $("ritual-checklist-summary");
+          MORNING_STEPS.forEach((s, i) => {
+            cl.innerHTML += '<div class="ritual-check-item"><span class="check-icon done">✓</span><span class="check-label done">' + esc(s.checkLabel) + '</span></div>';
+          });
+          btnRow.innerHTML = '<button class="btn primary" id="btn-ritual-finish">✨ Close & mark ritual complete</button>';
+          $("btn-ritual-finish").addEventListener("click", () => {
+            closeRitualOverlay();
+            // Auto-complete the daily ritual
+            const today = new Date().toDateString();
+            if (state.ritual.lastCompleted !== today) {
+              state.ritual.lastCompleted = today;
+              state.ritual.dayCount = (state.ritual.dayCount || 1) + 1;
+              save();
+              updateRitualUI();
+            }
+          });
+          return;
+        }
+
+        let html = '<div class="ritual-step-label">' + esc(step.label) + '</div>' +
+                   '<div class="ritual-step-title">' + esc(step.title) + '</div>' +
+                   '<div class="ritual-step-body">' + esc(step.body) + '</div>';
+
+        if (step.type === "breathwork") {
+          html += '<div class="breath-orb-wrap"><div class="breath-orb" id="breath-orb">Ready</div></div>' +
+                  '<div class="ritual-timer" id="breath-timer">0:00</div>';
+        } else if (step.type === "intention") {
+          html += '<textarea class="ritual-intention" id="ritual-intention-input" placeholder="I am safe to receive..."></textarea>';
+        } else if (step.type === "timed") {
+          html += '<div class="ritual-timer" id="step-timer">1:00</div>';
+        }
+
+        // Checklist of completed steps
+        html += '<div class="ritual-checklist">';
+        MORNING_STEPS.forEach((s, i) => {
+          if (i <= ritualStep) {
+            const done = ritualChecks[i];
+            html += '<div class="ritual-check-item"><span class="check-icon' + (done ? ' done' : '') + '">' + (done ? '✓' : '') + '</span><span class="check-label' + (done ? ' done' : '') + '">' + esc(s.checkLabel) + '</span></div>';
+          }
+        });
+        html += '</div>';
+
+        content.innerHTML = html;
+
+        // Buttons
+        if (step.type === "breathwork") {
+          btnRow.innerHTML = '<button class="btn primary" id="btn-start-breath">Begin breathwork</button>';
+          $("btn-start-breath").addEventListener("click", startBreathwork);
+        } else if (step.type === "intention") {
+          btnRow.innerHTML = '<button class="btn primary" id="btn-save-intention">Anchor this intention</button>';
+          $("btn-save-intention").addEventListener("click", () => {
+            const val = $("ritual-intention-input").value.trim();
+            if (!val) return;
+            ritualChecks[ritualStep] = true;
+            ritualStep++;
+            renderRitualStep();
+          });
+        } else if (step.type === "timed") {
+          btnRow.innerHTML = '<button class="btn primary" id="btn-start-timer">Start 60s scan</button>';
+          $("btn-start-timer").addEventListener("click", startStepTimer);
+        } else if (step.type === "close") {
+          btnRow.innerHTML = '<button class="btn primary" id="btn-seal">Seal the morning</button>';
+          $("btn-seal").addEventListener("click", () => {
+            ritualChecks[ritualStep] = true;
+            ritualStep++;
+            renderRitualStep();
+          });
+        }
+      }
+
+      /* Breathwork engine: 3 rounds of inhale(4s) + hold(2s) + exhale(4s) */
+      function startBreathwork() {
+        const orb = $("breath-orb");
+        const timerEl = $("breath-timer");
+        let round = 0;
+        const maxRounds = 3;
+        let totalSec = 0;
+        const totalDuration = maxRounds * 10; // 3 rounds x 10s each
+
+        function breathCycle() {
+          if (round >= maxRounds) {
+            clearInterval(breathTimer); breathTimer = null;
+            orb.className = "breath-orb";
+            orb.textContent = "Done";
+            ritualChecks[ritualStep] = true;
+            // Show Next button
+            $("ritual-btn-row").innerHTML = '<button class="btn primary" id="btn-breath-next">Continue</button>';
+            $("btn-breath-next").addEventListener("click", () => { ritualStep++; renderRitualStep(); });
+            return;
+          }
+          // Inhale
+          orb.className = "breath-orb inhale";
+          orb.textContent = "Inhale";
+          setTimeout(() => {
+            // Hold
+            orb.className = "breath-orb hold";
+            orb.textContent = "Hold";
+            setTimeout(() => {
+              // Exhale
+              orb.className = "breath-orb exhale";
+              orb.textContent = "Exhale";
+              setTimeout(() => {
+                round++;
+                breathCycle();
+              }, 4000);
+            }, 2000);
+          }, 4000);
+        }
+
+        breathCycle();
+
+        // Timer display
+        breathTimer = setInterval(() => {
+          totalSec++;
+          const m = Math.floor(totalSec / 60);
+          const s = totalSec % 60;
+          timerEl.textContent = m + ":" + String(s).padStart(2, "0");
+        }, 1000);
+      }
+
+      /* Timed step (60s gratitude scan) */
+      function startStepTimer() {
+        let remaining = 60;
+        const timerEl = $("step-timer");
+        $("ritual-btn-row").innerHTML = '<button class="btn" disabled>Scanning...</button>';
+        stepTimer = setInterval(() => {
+          remaining--;
+          const m = Math.floor(remaining / 60);
+          const s = remaining % 60;
+          timerEl.textContent = m + ":" + String(s).padStart(2, "0");
+          if (remaining <= 0) {
+            clearInterval(stepTimer); stepTimer = null;
+            timerEl.textContent = "Done";
+            ritualChecks[ritualStep] = true;
+            $("ritual-btn-row").innerHTML = '<button class="btn primary" id="btn-timer-next">Continue</button>';
+            $("btn-timer-next").addEventListener("click", () => { ritualStep++; renderRitualStep(); });
+          }
+        }, 1000);
+      }
+
+      /* Event listeners */
+      $("btn-morning-ritual").addEventListener("click", openRitualOverlay);
+      $("ritual-close").addEventListener("click", closeRitualOverlay);
+      $("ritual-overlay-bg").addEventListener("click", closeRitualOverlay);
+
+      /* ═══════════════════ INIT ═══════════════════ */
+      applyTheme(state.settings.theme || "dark");
+      syncSettingsUI();
+      updateAuthUI();
+      updateRitualUI();
+      updateJournalUI();
+      updateAstro();
+      updateOfferUI();
+    })();
+  </script>
+</body>
+</html>
